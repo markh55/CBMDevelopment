@@ -1,3 +1,8 @@
-from django.shortcuts import render
+from rest_framework import generics
+from .models import Website
+from .serializers import WebsiteSerializer
 
-# Create your views here.
+
+class WebsiteList(generics.ListAPIView):
+    queryset = Website.objects.all()
+    serializer_class = WebsiteSerializer
