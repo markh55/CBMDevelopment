@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Groups</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        min-height: 100vh;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+          sans-serif;
+        background: #fcf8ea;
+        color: #1c1b18;
+      }
+      .sidebar {
+        width: 240px;
+        flex-shrink: 0;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        padding: 28px 16px;
+        border-right: 1px solid #e4dec9;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        font-size: 22px;
+        font-weight: 600;
+        padding: 0 12px 24px;
+      }
+      .sidebar a {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .sidebar a:hover {
+        background: #ece6d2;
+      }
+      .sidebar a.active {
+        background: #e9e0f7;
+        color: #8a63c7;
+        font-weight: 600;
+      }
+      .bottom {
+        margin-top: auto;
+      }
+      .bottom button {
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .bottom button:hover {
+        background: #ece6d2;
+      }
+
+      .main {
+        flex: 1;
+        padding: 32px 40px;
+        min-width: 0;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 720px;
+        margin-bottom: 20px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+      }
+      .add {
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: #1c1b18;
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .add:hover {
+        background: #3a3832;
+      }
+      .rows {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-width: 720px;
+      }
+      .rows li {
+        margin-bottom: 8px;
+      }
+      .rows a {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: #ece6d2;
+        color: inherit;
+        text-decoration: none;
+        font-size: 15px;
+      }
+      .rows a:hover {
+        background: #e4dcc2;
+      }
+      .rows span {
+        color: #77736a;
+        font-size: 14px;
+      }
+      .empty {
+        color: #77736a;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid #8a63c7;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">CBM Development</div>
+
+      <a href="{% url 'admin:index' %}">Dashboard</a>
+
+      {% for app in available_apps %} {% for model in app.models %}
+      <a href="{{ model.admin_url }}">{{ model.name }}</a>
+      {% endfor %} {% endfor %}
+
+      <div class="bottom">
+        <a href="{% url 'admin:password_change' %}">Change password</a>
+        <form method="post" action="{% url 'admin:logout' %}">
+          {% csrf_token %}
+          <button type="submit">Log out</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <h1>Groups</h1>
+        <a class="add" href="add/">Add group</a>
+      </div>
+
+      {% if cl.result_list %}
+      <ul class="rows">
+        {% for item in cl.result_list %}
+        <li>
+          <a href="{{ item.pk }}/change/"> {{ item.name }} </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">No groups yet. Add one to get started.</p>
+      {% endif %}
+    </main>
+
+    <script>
+      document.querySelectorAll(".sidebar a").forEach(function (link) {
+        if (link.getAttribute("href") === window.location.pathname) {
+          link.classList.add("active");
+        }
+      });
+    </script>
+  </body>
+</html>
