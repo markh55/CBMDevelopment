@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 220 145" width="220" height="145">
-  <text x="0" y="91"
-        font-family="Arial, Helvetica, sans-serif"
-        font-size="104" font-weight="900"
-        letter-spacing="-6" fill="#123D50">CBM</text>
-  <rect x="2" y="105" width="205" height="5" rx="2.5"
-        fill="#19BFC0"/>
-  <text x="3" y="139"
-        font-family="Arial, Helvetica, sans-serif"
-        font-size="27" font-weight="700"
-        letter-spacing="3.2" fill="#319EBB">DEVELOPMENT</text>
-</svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg width="100%" height="100%" viewBox="0 0 1125 605" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g transform="matrix(1,0,0,0.947386,0,18.185391)"><text x="231.582px" y="345.639px" style="font-family:'Helvetica';font-size:319.059px;fill:#123d50;">C<tspan x="442.853px 636.519px " y="345.639px 345.639px ">BM</tspan></text></g><path d="M937.831,374.054c4.891,0 8.862,3.971 8.862,8.862c0,4.891 -3.971,8.862 -8.862,8.862l-750.662,0c-4.891,0 -8.862,-3.971 -8.862,-8.862c0,-4.891 3.971,-8.862 8.862,-8.862l750.662,0Z" style="fill:#19bfc0;"/><text x="170.25px" y="498.167px" style="font-family:'Helvetica';font-size:100px;fill:#319ebb;">D<tspan x="244.667px 313.566px 382.465px 451.364px 509.18px 589.163px 658.062px 743.563px 812.462px 886.879px " y="498.167px 498.167px 498.167px 498.167px 498.167px 498.167px 498.167px 498.167px 498.167px 498.167px ">EVELOPMENT</tspan></text></svg>
