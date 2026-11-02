@@ -5,11 +5,10 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Web Design", href: "/web-design" },
-    { label: "SEO", href: "/seo" },
-    { label: "Our Work", href: "/our-work" },
-    { label: "Contact", href: "/contact" },
+    { label: "Home", href: "#top" },
+    { label: "Who We Are", href: "#solutions" },
+    { label: "Our Work", href: "#our-work" },
+    { label: "Contact", href: "#contact" },
   ];
 
   return (
@@ -144,7 +143,7 @@ function Navbar() {
         .menu-overlay {
           position: fixed;
           inset: 0;
-          background: rgba(0, 31, 56, 0.97);
+          background: rgba(0, 31, 56, 0.90);
           z-index: 20;
           display: flex;
           align-items: center;
