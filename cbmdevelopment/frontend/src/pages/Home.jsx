@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "../assets/cbm-logo.svg";
+import Navbar from "../components/Navbar";
 import hero from "../assets/hero.png";
 
 function Home() {
@@ -13,30 +13,21 @@ function Home() {
 
   return (
     <>
-      <div className="home-page">
+      <Navbar />
+
+      <div className="home-hero">
         <img
-          src={logo}
-          alt="CBM Development"
-          width="150"
-          className="home-logo"
+          src={hero}
+          alt="CBM Development Hero"
+          className="home-hero-image"
         />
 
-        <div className="home-hero">
-          <img
-            src={hero}
-            alt="CBM Development Hero"
-            className="home-hero-image"
-          />
-
-          <div className="home-copy">
-            <h1>Welcome to CBM Development</h1>
-            <p>
-              We are a team of passionate developers creating amazing web
-              applications.
-            </p>
-          </div>
+        <div className="home-copy">
+          <h1>CBM Development</h1>
+          <p> All your web design and SEO needs in one place. </p>
         </div>
       </div>
+      <div className="home-content"></div>
 
       <style>{`
         .home-page {
@@ -65,6 +56,20 @@ function Home() {
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+
+        .home-hero::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          background: linear-gradient(
+          to right,
+          rgba(0,0,0,0.75) 0%,
+          rgba(0,0,0,0.45) 40%,
+          transparent 75%
+          );
         }
 
         .home-copy {
@@ -121,6 +126,11 @@ function Home() {
             bottom: 20px;
             right: 20px;
             max-width: none;
+          }
+
+          .home-content {
+          background-color: #001D66;
+          padding: 20px;
           }
         }
 
