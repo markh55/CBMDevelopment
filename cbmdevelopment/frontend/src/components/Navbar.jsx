@@ -8,7 +8,7 @@ function Navbar() {
     { label: "Home", href: "#top" },
     { label: "Who We Are", href: "#solutions" },
     { label: "Our Work", href: "#our-work" },
-    { label: "Contact", href: "#contact" },
+    { label: "Contact", href: "/contact" },
   ];
 
   return (
