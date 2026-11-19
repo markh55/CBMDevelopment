@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import hero from "../assets/hero.png";
 
 function Home() {
+  const navigate = useNavigate();
   const [, setWork] = useState([]);
 
   useEffect(() => {
@@ -139,6 +141,26 @@ function Home() {
               If you're looking for a digital solution that works, we'd love to
               hear from you. Get in touch and let's see how we can help.
             </p>
+          </div>
+          <div>
+            {" "}
+            <button
+              className="glow-btn"
+              onMouseMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty(
+                  "--x",
+                  `${e.clientX - r.left}px`,
+                );
+                e.currentTarget.style.setProperty(
+                  "--y",
+                  `${e.clientY - r.top}px`,
+                );
+              }}
+              onClick={() => navigate("/contact")}
+            >
+              Get in Touch
+            </button>
           </div>
         </div>
       </section>
@@ -415,6 +437,49 @@ function Home() {
             min-height: 520px;
           }
         }
+
+      .glow-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 18px 38px;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #0a2740;
+  background: rgba(10, 39, 64, 0.04);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s;
+}
+
+.glow-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    140px circle at var(--x, 50%) var(--y, 0%),
+    #0a2740,
+    rgba(10, 39, 64, 0.3) 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glow-btn:hover {
+  box-shadow: 0 0 28px -8px rgba(10, 39, 64, 0.6);
+}
+
+.glow-btn:active {
+  transform: scale(0.97);
+}
+      }
       `}</style>
     </>
   );
