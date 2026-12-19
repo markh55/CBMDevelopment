@@ -5,7 +5,7 @@ import hero from "../assets/hero.png";
 
 function Home() {
   const navigate = useNavigate();
-  const [, setWork] = useState([]);
+  const [work, setWork] = useState([]);
 
   useEffect(() => {
     fetch("http://localhost:8000/api/work/")
@@ -105,30 +105,22 @@ function Home() {
             <p className="eyebrow">Previous work</p>
             <h3>Selected projects and work in progress.</h3>
             <p className="supporting-text">
-              A placeholder section for recent client work, case studies and
-              digital projects. This area will be filled with live examples as
-              they are added.
+              Explore examples of the digital solutions we create for
+              businesses.
             </p>
           </div>
 
-          <div className="placeholder-grid">
-            <div
-              className="placeholder-card"
-              aria-label="Placeholder project preview"
-            />
-            <div
-              className="placeholder-card"
-              aria-label="Placeholder project preview"
-            />
-            <div
-              className="placeholder-card"
-              aria-label="Placeholder project preview"
-            />
-            <div
-              className="placeholder-card"
-              aria-label="Placeholder project preview"
-            />
-          </div>
+          {work.length > 0 && (
+            <div className="work-grid">
+              {work.map((project) => (
+                <article className="work-card" key={project.id}>
+                  <img src={project.image} alt={project.title} />
+                  <h4>{project.title}</h4>
+                  {project.description && <p>{project.description}</p>}
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -287,19 +279,31 @@ function Home() {
           max-width: 760px;
         }
 
-        .placeholder-grid {
+        .work-grid {
           width: min(1100px, 100%);
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 24px;
         }
 
-        .placeholder-card {
-          background: linear-gradient(135deg, rgba(10, 39, 64, 0.08), rgba(10, 39, 64, 0.18));
-          border: 1px solid rgba(10, 39, 64, 0.12);
-          border-radius: 18px;
-          min-height: 220px;
+        .work-card {
+          text-align: left;
+        }
+
+        .work-card img {
           width: 100%;
+          aspect-ratio: 4 / 3;
+          object-fit: cover;
+          border-radius: 18px;
+          margin-bottom: 16px;
+        }
+
+        .work-card h4 {
+          margin-bottom: 8px;
+        }
+
+        .work-card p {
+          color: #5e5e5e;
         }
 
         .home-intro {
@@ -395,12 +399,8 @@ function Home() {
             gap: 48px;
           }
 
-          .placeholder-grid {
+          .work-grid {
             grid-template-columns: 1fr;
-          }
-
-          .placeholder-card {
-            min-height: 180px;
           }
 
           .eyebrow {
