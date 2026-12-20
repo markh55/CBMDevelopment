@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="170 140 790 300">
+  <g transform="matrix(1,0,0,0.947386,0,18.185391)">
+    <text x="231.582" y="345.639" fill="#123d50"
+          font-family="Helvetica, Arial, sans-serif" font-size="319.059">
+      C<tspan x="442.853 636.519" y="345.639 345.639">BM</tspan>
+    </text>
+  </g>
+  <path d="M937.831 374.054c4.891 0 8.862 3.971 8.862 8.862s-3.971 8.862-8.862 8.862H187.169c-4.891 0-8.862-3.971-8.862-8.862s3.971-8.862 8.862-8.862z" fill="#19bfc0"/>
+</svg>
